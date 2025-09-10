@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 2</title>
+<style>
+/* ========== 1. PROFILE CARD ========== */
+.profile-card {
+  width: 250px;
+  margin: 20px auto; 
+  padding: 15px;     
+  border: 2px solid #333;
+  outline: 2px dashed #aaa; 
+  box-sizing: border-box;
+  border-radius: 10px;
+  text-align: center;
+}
+.profile-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%; 
+  margin-bottom: 10px;
+}
+
+/* ========== 2. PRODUCT CARDS ========== */
+.product-card {
+  display: inline-block;
+  width: 180px;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+  text-align:center;
+}
+
+/* Colors */
+.analogous {background:#5DADE2;}
+.analogous:hover {background:#3498DB;}
+
+.complementary {background:#E74C3C;}
+.complementary:hover {background:#C0392B;}
+
+.monochrome {background:#7F8C8D;}
+.monochrome:hover {background:#626E70;}
+
+/* ========== 3. NEWS ARTICLE ========== */
+.news {
+  width: 60%;
+  margin: 40px auto;
+  font-family: 'Georgia', serif;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.news .headline {
+  font-family: Arial, sans-serif;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.news .subtitle {
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.news .date {
+  text-align: center;
+  color: gray;
+  font-size: 0.9em;
+  margin-bottom: 20px;
+}
+
+.news blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 10px;
+  font-style: italic;
+  color: #555;
+}
+
+/* Stylize first letter */
+.news p::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+  color: #E74C3C;
+}
+
+/* ========== 4. BUTTON SET ========== */
+.btn {
+  padding:10px 20px;
+  border:none;
+  color:#fff;
+  margin:5px;
+  border-radius:5px;
+  cursor:pointer;
+  transition: background 0.3s, transform 0.1s;
+}
+.primary {background:#3498db;}
+.warning {background:#e67e22;}
+.success {background:#27ae60;}
+.info {background:#8e44ad;}
+.disabled {background:#bdc3c7;cursor:not-allowed;}
+
+/* Only active buttons */
+.btn:not(.disabled):hover {opacity:0.85;}
+.btn:not(.disabled):active {transform:scale(0.95);}
+.btn:not(.disabled):focus {outline:2px solid #333;}
+
+/* ========== 5. TO-DO LIST ========== */
+.todo {
+  list-style:none;
+  padding:0;
+  width:300px;
+  margin:40px auto;
+}
+
+.todo li {
+  margin:8px 0;
+}
+
+/* Hide default checkbox */
+.todo input[type="checkbox"] {
+  display:none;
+}
+
+.todo span {
+  position:relative;
+  padding-left:25px;
+  cursor:pointer;
+}
+
+/* box before text */
+.todo span::before {
+  content:"☐";
+  position:absolute;
+  left:0;
+  color:#999;
+}
+
+/* when checked */
+.todo input[type="checkbox"]:checked + span {
+  text-decoration:line-through;
+  color:#27ae60;
+}
+
+.todo input[type="checkbox"]:checked + span::before {
+  content:"✓";
+  color:#27ae60;
+}
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Assignment 2</h1>
+
+<!-- ========== 1. PROFILE CARD ========== -->
+<section>
+  <h2 style="text-align:center;">1. Profile Card</h2>
+  <div class="profile-card">
+    <img src="user.png" alt="Profile Photo">
+    <h2>Kehinde Areo</h2>
+    <p>Front-End Developer passionate about clean UI/UX.</p>
+  </div>
+</section>
+
+<!-- ========== 2. PRODUCT CARDS ========== -->
+<section>
+  <h2 style="text-align:center;">2. Product Cards</h2>
+  <div class="product-card analogous">
+    <h3>Analogous Product</h3>
+    <p>$29.99</p>
+  </div>
+  <div class="product-card complementary">
+    <h3>Complementary Product</h3>
+    <p>$39.99</p>
+  </div>
+  <div class="product-card monochrome">
+    <h3>Monochrome Product</h3>
+    <p>$19.99</p>
+  </div>
+</section>
+
+<!-- ========== 3. NEWS ARTICLE ========== -->
+<section>
+  <h2 style="text-align:center;">3. News Article</h2>
+  <article class="news">
+    <h1 class="headline">Big News Happening Today</h1>
+    <h2 class="subtitle">Experts weigh in on the major event</h2>
+    <p class="date">September 10, 2025</p>
+    <p>Here is the opening paragraph of the article with more details about the situation.</p>
+    <blockquote>“This is a quoted statement highlighting importance.”</blockquote>
+    <p>Another paragraph continues the story with more analysis and background.</p>
+  </article>
+</section>
+
+<!-- ========== 4. BUTTON SET ========== -->
+<section style="text-align:center;">
+  <h2>4. Button Set</h2>
+  <button class="btn primary">Primary</button>
+  <button class="btn warning">Warning</button>
+  <button class="btn success">Success</button>
+  <button class="btn info">Info</button>
+  <button class="btn disabled" disabled>Disabled</button>
+</section>
+
+<!-- ========== 5. TO-DO LIST ========== -->
+<section>
+  <h2 style="text-align:center;">5. To-Do List</h2>
+  <ul class="todo">
+    <li>
+      <label>
+        <input type="checkbox">
+        <span>Buy groceries</span>
+      </label>
+    </li>
+    <li>
+      <label>
+        <input type="checkbox">
+        <span>Finish assignment</span>
+      </label>
+    </li>
+    <li>
+      <label>
+        <input type="checkbox">
+        <span>Call Mom</span>
+      </label>
+    </li>
+  </ul>
+</section>
+
+</body>
+</html>
